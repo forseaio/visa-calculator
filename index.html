@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Visa &amp; Entry Calculator — Official Government Sources</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #374151;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); border-color: #4b5563; }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .notice-banner {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.86rem;
+      color: #dbeafe;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      font-weight: 650;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .swap-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: -8px 0 8px;
+    }
+
+    .swap-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .swap-btn:hover { color: var(--text); border-color: #6b7280; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.3); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+    .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .result-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .result-subtitle {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .metrics { grid-template-columns: 1fr; }
+    }
+
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-value {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 16px 0 8px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .checklist li {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .official-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .official-link-btn:hover { background: var(--accent-hover); }
+
+    .duration-alert {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dir-card h3 {
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dir-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .dir-card a {
+      color: var(--blue);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .dir-card a:hover { text-decoration: underline; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🛂</div>
+        <div>
+          <h1>Global Visa &amp; Entry Calculator</h1>
+          <p>Verified against official government immigration &amp; foreign affairs portals</p>
+        </div>
+      </div>
+      <div class="nav-tabs">
+        <button class="tab-btn active" data-tab="calculator">Visa Calculator</button>
+        <button class="tab-btn" data-tab="directory">Official Gov Directory</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice-banner">
+      <span>🏛️</span>
+      <span><strong>Official Sources Only:</strong> Every entry rule and portal link below points directly to official government domains (e.g., <code>.gov</code>, <code>.gov.uk</code>, <code>.europa.eu</code>, <code>.gc.ca</code>, <code>.go.jp</code>, <code>.gov.il</code>). Always verify final requirements before travel.</span>
+    </div>
+
+    <!-- CALCULATOR TAB -->
+    <section id="tab-calculator" class="grid-2">
+      <div class="card">
+        <h2>Trip &amp; Passport Details</h2>
+
+        <div class="form-group">
+          <label for="passport">Your Passport (Citizenship)</label>
+          <select id="passport"></select>
+        </div>
+
+        <div class="swap-row">
+          <button type="button" class="swap-btn" id="swapBtn">⇅ Swap Passport &amp; Destination</button>
+        </div>
+
+        <div class="form-group">
+          <label for="destination">Destination Country / Region</label>
+          <select id="destination"></select>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="purpose">Purpose of Travel</label>
+            <select id="purpose">
+              <option value="tourism">Tourism / Short Visit</option>
+              <option value="business">Business / Meetings</option>
+              <option value="transit">Airport Transit</option>
+              <option value="work_study">Work or Long-Term Study</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="duration">Planned Stay (Days)</label>
+            <input type="number" id="duration" min="1" max="365" value="14" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="resultCard">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- DIRECTORY TAB -->
+    <section id="tab-directory" class="hidden">
+      <div class="card">
+        <h2>Official Government Visa &amp; Immigration Portals</h2>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
+          Direct links to official national immigration and foreign ministry websites—never third-party visa agencies.
+        </p>
+        <input type="text" id="dirSearch" placeholder="Search country, region, or domain (e.g. Japan, Schengen, gov.uk)..." />
+        <div class="directory-grid" id="directoryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script>
+    const passportSel = document.getElementById("passport");
+    const destSel = document.getElementById("destination");
+    const purposeSel = document.getElementById("purpose");
+    const durationInput = document.getElementById("duration");
+    const resultCard = document.getElementById("resultCard");
+    const swapBtn = document.getElementById("swapBtn");
+
+    function populateSelects() {
+      COUNTRIES.forEach(c => {
+        const opt1 = new Option(`${c.flag} ${c.name}`, c.code);
+        const opt2 = new Option(`${c.flag} ${c.name}`, c.code);
+        passportSel.add(opt1);
+        destSel.add(opt2);
+      });
+      passportSel.value = "US";
+      destSel.value = "GB";
+    }
+
+    function getBadgeClass(status) {
+      switch (status) {
+        case "visa_free":
+        case "domestic": return "badge-green";
+        case "eta":
+        case "evisa":
+        case "voa": return "badge-blue";
+        case "visa_required": return "badge-red";
+        default: return "badge-amber";
+      }
+    }
+
+    function renderResult() {
+      const pCode = passportSel.value;
+      const dCode = destSel.value;
+      const purpose = purposeSel.value;
+      const days = Math.max(1, parseInt(durationInput.value || "14", 10));
+
+      const pCountry = COUNTRIES.find(c => c.code === pCode);
+      const dCountry = COUNTRIES.find(c => c.code === dCode);
+
+      if (pCode === dCode) {
+        resultCard.innerHTML = `
+          <div class="result-header">
+            <div>
+              <div class="result-title">${pCountry.flag} ${pCountry.name} → ${dCountry.flag} ${dCountry.name}</div>
+              <div class="result-subtitle">Domestic / Home Country Entry</div>
+            </div>
+            <span class="badge badge-green">✓ Citizen / Home Entry</span>
+          </div>
+          <p style="font-size:0.92rem; color: var(--muted);">
+            As a citizen of ${dCountry.name}, you do not need a visa to enter your own country. Carry a valid national passport.
+          </p>
+          <a class="official-link-btn" href="${dCountry.url}" target="_blank" rel="noopener noreferrer">
+            🏛️ Visit ${dCountry.agency} ↗
+          </a>
+        `;
+        return;
+      }
+
+      if (purpose === "work_study") {
+        resultCard.innerHTML = `
+          <div class="result-header">
+            <div>
+              <div class="result-title">${pCountry.flag} ${pCountry.name} → ${dCountry.flag} ${dCountry.name}</div>
+              <div class="result-subtitle">Work or Long-Term Study</div>
+            </div>
+            <span class="badge badge-red">📋 Specific Permit / Visa Required</span>
+          </div>
+          <p style="font-size:0.92rem; color: var(--muted); margin-bottom: 12px;">
+            Visa-free and ETA/ESTA programs only cover short-term tourism, business meetings, or transit. Employment or degree study almost always requires a dedicated work or student visa sponsored by an employer or institution.
+          </p>
+          <a class="official-link-btn" href="${dCountry.url}" target="_blank" rel="noopener noreferrer">
+            🏛️ Check ${dCountry.agency} Work/Study Rules ↗
+          </a>
+        `;
+        return;
+      }
+
+      const rule = resolveVisaRule(pCode, dCode);
+
+      const overStay = days > rule.maxDays;
+      const docsHtml = rule.docs.map(d => `<li><span>✓</span><span>${d}</span></li>`).join("");
+
+      resultCard.innerHTML = `
+        <div class="result-header">
+          <div>
+            <div class="result-title">${pCountry.flag} ${pCountry.name} → ${dCountry.flag} ${dCountry.name}</div>
+            <div class="result-subtitle">Purpose: ${purposeSel.options[purposeSel.selectedIndex].text} • ${days} days</div>
+          </div>
+          <span class="badge ${getBadgeClass(rule.status)}">${rule.label}</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-box">
+            <div class="metric-label">Max Stay</div>
+            <div class="metric-value">${rule.maxDays} days</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Official Fee</div>
+            <div class="metric-value">${rule.fee}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Processing</div>
+            <div class="metric-value">${rule.processing}</div>
+          </div>
+        </div>
+
+        ${overStay ? `<div class="duration-alert">⚠️ Your planned stay (${days} days) exceeds the standard ${rule.maxDays}-day limit for this entry type. You will need a longer-stay visa or extension.</div>` : ""}
+
+        <div class="section-title">Passport &amp; Document Checklist</div>
+        <ul class="checklist">
+          <li><span>🛂</span><span><strong>Passport Validity:</strong> ${rule.validity}</span></li>
+          ${docsHtml}
+        </ul>
+
+        <a class="official-link-btn" href="${dCountry.url}" target="_blank" rel="noopener noreferrer">
+          🏛️ Apply / Verify on Official Portal (${dCountry.agency}) ↗
+        </a>
+      `;
+    }
+
+    function renderDirectory(filter = "") {
+      const grid = document.getElementById("directoryGrid");
+      const q = filter.trim().toLowerCase();
+      const filtered = COUNTRIES.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        c.agency.toLowerCase().includes(q) ||
+        c.url.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="dir-card">
+          <div>
+            <h3><span>${c.flag} ${c.name}</span></h3>
+            <p style="margin-top:6px;">${c.agency}</p>
+          </div>
+          <a href="${c.url}" target="_blank" rel="noopener noreferrer">🏛️ Official Portal / Apply (${c.url.replace(/^https?:\/\//, "").split("/")[0]}) ↗</a>
+        </div>
+      `).join("");
+    }
+
+    // Event listeners
+    [passportSel, destSel, purposeSel, durationInput].forEach(el => {
+      el.addEventListener("input", renderResult);
+      el.addEventListener("change", renderResult);
+    });
+
+    swapBtn.addEventListener("click", () => {
+      const tmp = passportSel.value;
+      passportSel.value = destSel.value;
+      destSel.value = tmp;
+      renderResult();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.getElementById("tab-calculator").classList.toggle("hidden", tab !== "calculator");
+        document.getElementById("tab-directory").classList.toggle("hidden", tab !== "directory");
+      });
+    });
+
+    document.getElementById("dirSearch").addEventListener("input", e => {
+      renderDirectory(e.target.value);
+    });
+
+    populateSelects();
+    renderResult();
+    renderDirectory();
+  </script>
+</body>
+</html>
