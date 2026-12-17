@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Global Visa &amp; Entry Calculator — Official Government Sources</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css" />
   <style>
     :root {
       --bg: #0b1120;
@@ -359,6 +360,12 @@
     }
     .dir-card a:hover { text-decoration: underline; }
 
+    .fi {
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.12);
+      vertical-align: middle;
+    }
+
     .hidden { display: none; }
   </style>
 </head>
@@ -510,11 +517,13 @@
       const pCode = pCountry.code;
       const dCode = dCountry.code;
 
+      const flagHtml = c => `<span class="fi fi-${c.code.toLowerCase()}"></span>`;
+
       if (pCode === dCode) {
         resultCard.innerHTML = `
           <div class="result-header">
             <div>
-              <div class="result-title">${pCountry.flag} ${pCountry.name} → ${dCountry.flag} ${dCountry.name}</div>
+              <div class="result-title">${flagHtml(pCountry)} ${pCountry.name} → ${flagHtml(dCountry)} ${dCountry.name}</div>
               <div class="result-subtitle">Domestic / Home Country Entry</div>
             </div>
             <span class="badge badge-green">✓ Citizen / Home Entry</span>
@@ -533,7 +542,7 @@
         resultCard.innerHTML = `
           <div class="result-header">
             <div>
-              <div class="result-title">${pCountry.flag} ${pCountry.name} → ${dCountry.flag} ${dCountry.name}</div>
+              <div class="result-title">${flagHtml(pCountry)} ${pCountry.name} → ${flagHtml(dCountry)} ${dCountry.name}</div>
               <div class="result-subtitle">Work or Long-Term Study</div>
             </div>
             <span class="badge badge-red">📋 Specific Permit / Visa Required</span>
@@ -556,7 +565,7 @@
       resultCard.innerHTML = `
         <div class="result-header">
           <div>
-            <div class="result-title">${pCountry.flag} ${pCountry.name} → ${dCountry.flag} ${dCountry.name}</div>
+            <div class="result-title">${flagHtml(pCountry)} ${pCountry.name} → ${flagHtml(dCountry)} ${dCountry.name}</div>
             <div class="result-subtitle">Purpose: ${purposeSel.options[purposeSel.selectedIndex].text} • ${days} days</div>
           </div>
           <span class="badge ${getBadgeClass(rule.status)}">${rule.label}</span>
@@ -603,7 +612,7 @@
       grid.innerHTML = filtered.map(c => `
         <div class="dir-card">
           <div>
-            <h3><span>${c.flag} ${c.name}</span></h3>
+            <h3><span><span class="fi fi-${c.code.toLowerCase()}"></span> ${c.name}</span></h3>
             <p style="margin-top:6px;">${c.agency}</p>
           </div>
           <a href="${c.url}" target="_blank" rel="noopener noreferrer">🏛️ Official Portal / Apply (${c.url.replace(/^https?:\/\//, "").split("/")[0]}) ↗</a>
