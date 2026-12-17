@@ -392,7 +392,7 @@
 
         <div class="form-group">
           <label for="passport">Your Passport (Citizenship)</label>
-          <select id="passport"></select>
+          <input type="text" id="passport" list="countryOptions" placeholder="Type or select your passport country..." autocomplete="off" />
         </div>
 
         <div class="swap-row">
@@ -401,8 +401,10 @@
 
         <div class="form-group">
           <label for="destination">Destination Country / Region</label>
-          <select id="destination"></select>
+          <input type="text" id="destination" list="countryOptions" placeholder="Type or select destination country..." autocomplete="off" />
         </div>
+
+        <datalist id="countryOptions"></datalist>
 
         <div class="row-2">
           <div class="form-group">
@@ -443,6 +445,7 @@
   <script>
     const passportSel = document.getElementById("passport");
     const destSel = document.getElementById("destination");
+    const countryOptions = document.getElementById("countryOptions");
     const purposeSel = document.getElementById("purpose");
     const durationInput = document.getElementById("duration");
     const resultCard = document.getElementById("resultCard");
@@ -450,13 +453,24 @@
 
     function populateSelects() {
       COUNTRIES.forEach(c => {
-        const opt1 = new Option(`${c.flag} ${c.name}`, c.code);
-        const opt2 = new Option(`${c.flag} ${c.name}`, c.code);
-        passportSel.add(opt1);
-        destSel.add(opt2);
+        const opt = document.createElement("option");
+        opt.value = `${c.flag} ${c.name}`;
+        countryOptions.appendChild(opt);
       });
-      passportSel.value = "US";
-      destSel.value = "GB";
+      const us = COUNTRIES.find(c => c.code === "US");
+      const gb = COUNTRIES.find(c => c.code === "GB");
+      passportSel.value = us ? `${us.flag} ${us.name}` : "";
+      destSel.value = gb ? `${gb.flag} ${gb.name}` : "";
+    }
+
+    function findCountry(inputVal) {
+      const q = (inputVal || "").trim().toLowerCase();
+      if (!q) return null;
+      return COUNTRIES.find(c =>
+        `${c.flag} ${c.name}`.toLowerCase() === q ||
+        c.name.toLowerCase() === q ||
+        c.code.toLowerCase() === q
+      ) || COUNTRIES.find(c => c.name.toLowerCase().startsWith(q));
     }
 
     function getBadgeClass(status) {
@@ -472,13 +486,29 @@
     }
 
     function renderResult() {
-      const pCode = passportSel.value;
-      const dCode = destSel.value;
+      const pCountry = findCountry(passportSel.value);
+      const dCountry = findCountry(destSel.value);
       const purpose = purposeSel.value;
       const days = Math.max(1, parseInt(durationInput.value || "14", 10));
 
-      const pCountry = COUNTRIES.find(c => c.code === pCode);
-      const dCountry = COUNTRIES.find(c => c.code === dCode);
+      if (!pCountry || !dCountry) {
+        resultCard.innerHTML = `
+          <div class="result-header">
+            <div>
+              <div class="result-title">Select Passport &amp; Destination</div>
+              <div class="result-subtitle">Type or choose both countries to calculate entry requirements</div>
+            </div>
+            <span class="badge badge-amber">🔎 Waiting for input</span>
+          </div>
+          <p style="font-size:0.92rem; color: var(--muted);">
+            Start typing a country name (e.g., <strong>United States</strong>, <strong>Israel</strong>, <strong>Japan</strong>, <strong>Germany</strong>) in both fields.
+          </p>
+        `;
+        return;
+      }
+
+      const pCode = pCountry.code;
+      const dCode = dCountry.code;
 
       if (pCode === dCode) {
         resultCard.innerHTML = `
